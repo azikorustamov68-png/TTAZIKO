@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGA DORIXONA — 24/7 Onlayn Dorixona va Tezkor Yetkazib Berish</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            pharma: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              300: '#6ee7b7',
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 15%, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.08) 45%, #f8fafc 100%);
+    }
+    .med-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .med-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(5, 150, 105, 0.12), 0 8px 10px -6px rgba(5, 150, 105, 0.06);
+    }
+    .modal-overlay {
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-pharma-600 selection:text-white">
+
+  <!-- YUQORI AKSIYA VA ALOQA PANELI -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2.5 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 font-semibold text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          <span>24/7 Tezkor Yetkazib Berish (30 daqiqada)</span>
+        </span>
+        <span class="hidden md:inline text-slate-600">|</span>
+        <span class="hidden md:inline text-slate-300">
+          Promokod: <strong class="text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded">MEGA10</strong> — 10% chegirma!
+        </span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openPharmacistModal()" class="text-pharma-300 hover:text-pharma-200 font-semibold underline underline-offset-4 transition">
+          Farmatsevt maslahati (Bepul)
+        </button>
+        <span class="text-slate-600">|</span>
+        <a href="tel:+998712009900" class="font-bold text-white hover:text-pharma-300 transition">
+          +998 (71) 200-99-00
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASOSIY HEADER -->
+  <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pharma-500 to-emerald-700 flex items-center justify-center text-white shadow-lg shadow-pharma-600/25 group-hover:scale-105 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">MEGA DORIXONA</span>
+            <span class="text-[11px] font-bold tracking-widest text-pharma-600 uppercase">Sertifikatlangan Dori-Darmon</span>
+          </div>
+        </a>
+
+        <!-- Jonli Qidiruv Paneli (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-md relative">
+          <input type="text" id="globalSearchInput" oninput="handleSearch()" placeholder="Dori nomi yoki kasallik belgisini yozing (masalan: Nurofen)..." class="w-full pl-11 pr-4 py-2.5 rounded-2xl bg-slate-100 border border-transparent focus:bg-white focus:border-pharma-500 focus:ring-2 focus:ring-pharma-500/20 text-sm transition" />
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+
+        <!-- O'ng tugmalar -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <button onclick="openPrescriptionModal()" class="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition">
+            <span>📋</span>
+            <span>Retsept bo‘yicha topish</span>
+          </button>
+
+          <button onclick="openOrdersHistoryModal()" class="hidden lg:flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            <span>📦</span>
+            <span>Buyurtmalarim</span>
+            <span id="ordersHistoryBadge" class="hidden bg-slate-800 text-white text-[10px] px-1.5 py-0.2 rounded-full">0</span>
+          </button>
+
+          <!-- Savatcha tugmasi -->
+          <button onclick="openCartDrawer()" class="relative px-4 py-2.5 rounded-xl bg-pharma-600 hover:bg-pharma-700 text-white font-bold text-sm shadow-lg shadow-pharma-600/25 transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="hidden sm:inline">Savatcha</span>
+            <span id="cartBadgeCount" class="bg-white text-pharma-700 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobil Qidiruv -->
+      <div class="md:hidden pb-3">
+        <input type="text" id="mobileSearchInput" oninput="syncMobileSearch(this.value)" placeholder="Dori nomini qidiring..." class="w-full px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:border-pharma-500" />
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero-bg pt-8 pb-14 lg:py-16 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pharma-50 border border-pharma-200 text-pharma-700 text-xs font-bold">
+            <span>🛡️</span>
+            <span>100% Original va Sovuq Zanjir Asosida Saqlangan Dorilar</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            Kerakli dorilarni <span class="text-pharma-600">30 daqiqada</span> eshigingizgacha yetkazamiz!
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+            15 000 dan ortiq dori vositalari, vitaminlar, bolalar ozuqasi va tibbiy texnikalar. Retseptingizni yuboring yoki katalogdan tanlang — buyurtmangiz darhol dorixona bazasiga tushadi.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#katalog" class="px-6 py-3.5 rounded-2xl bg-pharma-600 hover:bg-pharma-700 text-white font-bold text-sm shadow-xl shadow-pharma-600/20 transition">
+              Katalogni ko‘rish ↓
+            </a>
+            <button onclick="openPrescriptionModal()" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold text-sm shadow-sm transition flex items-center gap-2">
+              <span>📋</span>
+              <span>Retsept bo‘yicha buyurtma</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 max-w-lg">
+            <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/60">
+              <div class="text-xl font-extrabold text-slate-900">15,000+</div>
+              <div class="text-xs text-slate-500 font-medium">Dori turlari</div>
+            </div>
+            <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/60">
+              <div class="text-xl font-extrabold text-pharma-600">30 daq</div>
+              <div class="text-xs text-slate-500 font-medium">O‘rtacha yetkazish</div>
+            </div>
+            <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/60">
+              <div class="text-xl font-extrabold text-slate-900">24/7</div>
+              <div class="text-xs text-slate-500 font-medium">Tunu-kun xizmat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng karta: Tezkor Simptom va Dori Tanlagich -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl shadow-slate-200/80 border border-slate-100">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-pharma-600">Tezkor yordam</span>
+                <h2 class="text-xl font-extrabold text-slate-900">Nima uchun dori qidiryapsiz?</h2>
+              </div>
+              <span class="text-2xl">💊</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Yo‘nalishni bosing, katalogda mos dorilar darhol saralanadi:</p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="quickCategoryJump('Og‘riq va isitma')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                🌡️ Isitma va bosh og‘rig‘i
+              </button>
+              <button onclick="quickCategoryJump('Shamollash va gripp')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                🤧 Shamollash va tomoq
+              </button>
+              <button onclick="quickCategoryJump('Vitaminlar')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                🍊 Vitamin va immunitet
+              </button>
+              <button onclick="quickCategoryJump('Oshqozon-ichak')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                🌿 Oshqozon va hazm
+              </button>
+              <button onclick="quickCategoryJump('Yurak va bosim')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                ❤️ Yurak va qon bosimi
+              </button>
+              <button onclick="quickCategoryJump('Tibbiy texnika')" class="p-3 rounded-xl border border-slate-200 hover:border-pharma-500 hover:bg-pharma-50 text-left text-xs font-bold text-slate-700 transition">
+                🩺 Tonometr va ingalyator
+              </button>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Aniq bilmayapsizmi?</span>
+              <button onclick="openPharmacistModal()" class="text-xs font-extrabold text-pharma-600 hover:text-pharma-700">
+                Farmatsevt bilan bog‘lanish →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASOSIY DORI KATALOGI -->
+  <section id="katalog" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-pharma-600">Onlayn vitrina</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Dori vositalari katalogi</h2>
+        </div>
+
+        <!-- Saralash (Sort) -->
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-bold text-slate-500">Saralash:</label>
+          <select id="sortSelect" onchange="renderProducts()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 focus:outline-none focus:border-pharma-500">
+            <option value="popular">Ommabopligi bo‘yicha</option>
+            <option value="price-asc">Arzonroqdan qimmatroqqa</option>
+            <option value="price-desc">Qimmatroqdan arzonroqqa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Toifa Filtrlari -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-4 mb-6">
+        <!-- JS orqali -->
+      </div>
+
+      <!-- Mahsulotlar Grid -->
+      <div id="productsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- JS orqali dinamik chiziladi -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-pharma-600 flex items-center justify-center text-white font-extrabold text-lg">+</div>
+            <span class="text-lg font-extrabold text-white">MEGA DORIXONA</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Barcha dori vositalari davlat standartlari va muvofiqlik sertifikatlariga ega. O‘z-o‘zini davolashdan oldin shifokor bilan maslahatlashing.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Bo‘limlar</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="quickCategoryJump('Barchasi')" class="hover:text-pharma-400">Barcha dorilar</button></li>
+            <li><button onclick="quickCategoryJump('Vitaminlar')" class="hover:text-pharma-400">Vitamin va BADlar</button></li>
+            <li><button onclick="quickCategoryJump('Tibbiy texnika')" class="hover:text-pharma-400">Tibbiy texnika</button></li>
+            <li><button onclick="openPrescriptionModal()" class="hover:text-pharma-400">Retsept bo‘yicha buyurtma</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Xizmatlar</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li>24/7 Tezkor kuryer yetkazib berish</li>
+            <li>Dorixonadan o‘zi olib ketish (0 so‘m)</li>
+            <li>Farmatsevt onlayn maslahati</li>
+            <li><span class="text-amber-400 font-bold">MEGA10</span> promokodi bilan 10% chegirma</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-bold text-sm mb-3">Aloqa markazi (24/7)</h4>
+          <p class="text-lg font-extrabold text-white mb-1">+998 (71) 200-99-00</p>
+          <p class="text-xs text-slate-400 mb-3">Toshkent sh., Navoiy ko‘chasi, 42-uy</p>
+          <button onclick="openPharmacistModal()" class="px-4 py-2 rounded-xl bg-pharma-600 hover:bg-pharma-500 text-white text-xs font-bold transition">
+            Qo‘ng‘iroq buyurtma qilish
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© 2026 Mega Dorixona. Barcha huquqlar himoyalangan.</p>
+        <p>Telegram kanal bilan to‘liq integratsiya qilingan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER: SAVATCHA VA BUYURTMA RASMIYLASHTIRISH              -->
+  <!-- ========================================================= -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end modal-overlay">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🛒</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Sizning savatchangiz</h3>
+        </div>
+        <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <!-- Savatchadagi dorilar ro'yxati -->
+        <div id="cartItemsContainer" class="space-y-3">
+          <!-- JS orqali -->
+        </div>
+
+        <!-- Promokod va Yetkazib berish formasi (faqat savatchada dori bo'lsa ko'rinadi) -->
+        <div id="checkoutSection" class="hidden space-y-5 pt-4 border-t border-slate-200">
+          <!-- Promokod -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Promokod (sinab ko‘ring: MEGA10)</label>
+            <div class="flex gap-2">
+              <input type="text" id="promoInput" placeholder="MEGA10" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs uppercase font-bold focus:outline-none focus:border-pharma-500" />
+              <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                Qo‘llash
+              </button>
+            </div>
+            <p id="promoStatusMsg" class="text-[11px] mt-1 font-semibold hidden"></p>
+          </div>
+
+          <!-- Yetkazib berish turi -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">Qabul qilish usuli</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="deliveryCourierBtn" onclick="setDeliveryMethod('courier')" class="p-2.5 rounded-xl border-2 border-pharma-600 bg-pharma-50 text-pharma-800 text-xs font-bold text-center transition">
+                🛵 Kuryer (15 000 so‘m)
+              </button>
+              <button type="button" id="deliveryPickupBtn" onclick="setDeliveryMethod('pickup')" class="p-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition">
+                🏥 O‘zim olib ketaman (0 so‘m)
+              </button>
+            </div>
+          </div>
+
+          <!-- Mijoz ma'lumotlari -->
+          <form id="checkoutForm" onsubmit="submitOrderToTelegram(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Ismingiz *</label>
+              <input type="text" id="orderName" required placeholder="Ismingizni kiriting" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-pharma-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Telefon raqamingiz *</label>
+              <input type="tel" id="orderPhone" required placeholder="+998 90 123 45 67" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-pharma-500" />
+            </div>
+            <div id="addressFieldGroup">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Yetkazib berish manzili *</label>
+              <input type="text" id="orderAddress" required placeholder="Tuman, ko‘cha, uy, xonadon..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-pharma-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">To‘lov turi</label>
+              <select id="orderPayment" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs bg-white font-semibold focus:outline-none focus:border-pharma-500">
+                <option value="Naqd pul (kuryerga)">💵 Naqd pul (kuryerga)</option>
+                <option value="Click / Payme / Uzum">💳 Click / Payme / Uzum orqali</option>
+                <option value="Terminal (Uzcard / Humo)">🏧 Kuryer terminali orqali</option>
+              </select>
+            </div>
+
+            <!-- Hisob-kitob -->
+            <div class="bg-slate-50 p-4 rounded-2xl space-y-2 text-xs border border-slate-200/80">
+              <div class="flex justify-between text-slate-500">
+                <span>Dorilar summasi:</span>
+                <span id="summarySubtotal" class="font-bold text-slate-800">0 so‘m</span>
+              </div>
+              <div id="summaryDiscountRow" class="hidden justify-between text-emerald-600 font-bold">
+                <span>Chegirma (10%):</span>
+                <span id="summaryDiscount">-0 so‘m</span>
+              </div>
+              <div class="flex justify-between text-slate-500">
+                <span>Yetkazib berish:</span>
+                <span id="summaryDelivery" class="font-bold text-slate-800">15 000 so‘m</span>
+              </div>
+              <div class="pt-2 border-t border-slate-200 flex justify-between items-center text-sm">
+                <span class="font-extrabold text-slate-900">Jami to‘lov:</span>
+                <span id="summaryTotal" class="text-lg font-extrabold text-pharma-600">0 so‘m</span>
+              </div>
+            </div>
+
+            <button type="submit" id="placeOrderBtn" class="w-full py-3.5 rounded-2xl bg-pharma-600 hover:bg-pharma-700 text-white font-extrabold text-sm shadow-lg shadow-pharma-600/25 transition">
+              Buyurtmani tasdiqlash
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: DORI YO'RIQNOMASI (BATAFSIL)                     -->
+  <!-- ========================================================= -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('productDetailModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div id="productDetailContent">
+        <!-- JS orqali -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: RETSEPT BO'YICHA DORI TOPISH                     -->
+  <!-- ========================================================= -->
+  <div id="prescriptionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('prescriptionModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-4">📋</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Retsept bo‘yicha dori topish</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Shifokor yozib bergan dorilar nomini kiriting, farmatsevt narxlarini hisoblab 5 daqiqada aloqaga chiqadi.</p>
+
+      <form onsubmit="submitPrescriptionForm(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Dorilar ro‘yxati *</label>
+          <textarea id="rxListInput" required rows="3" placeholder="Masalan: Augmentin 875mg, Lineks forte, Vitamin D3..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pharma-500"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Telefon raqamingiz *</label>
+          <input type="tel" id="rxPhoneInput" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pharma-500" />
+        </div>
+        <button type="submit" id="rxSubmitBtn" class="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow-lg transition">
+          Farmatsevtga yuborish
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: FARMATSEVT MASLAHATI                             -->
+  <!-- ========================================================= -->
+  <div id="pharmacistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeModal('pharmacistModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div class="w-12 h-12 rounded-2xl bg-pharma-100 text-pharma-700 flex items-center justify-center text-2xl mb-4">👩‍⚕️</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Bepul farmatsevt maslahati</h3>
+      <p class="text-xs text-slate-500 mt-1 mb-5">Dori tanlash yoki o‘rnini bosuvchi (analog) topishda yordam beramiz.</p>
+
+      <form onsubmit="submitPharmacistForm(event)" class="space-y-4">
+        <input type="text" id="phNameInput" required placeholder="Ismingiz" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pharma-500" />
+        <input type="tel" id="phPhoneInput" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pharma-500" />
+        <input type="text" id="phQuestionInput" placeholder="Savolingiz (ixtiyoriy)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-pharma-500" />
+        <button type="submit" id="phSubmitBtn" class="w-full py-3.5 rounded-2xl bg-pharma-600 hover:bg-pharma-700 text-white font-extrabold text-sm transition">
+          Qo‘ng‘iroq kutaman
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: BUYURTMALARIM TARIXI                             -->
+  <!-- ========================================================= -->
+  <div id="ordersHistoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeModal('ordersHistoryModal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <h3 class="text-xl font-extrabold text-slate-900 mb-1">Mening buyurtmalarim</h3>
+      <p class="text-xs text-slate-500 mb-5">Ushbu qurilmadan yuborilgan dori buyurtmalari:</p>
+      <div id="ordersHistoryList" class="space-y-3">
+        <!-- JS orqali -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST XABARNOMA -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3">
+    <span id="toastIcon" class="text-xl">✅</span>
+    <div>
+      <h4 id="toastTitle" class="text-sm font-bold">Tayyor!</h4>
+      <p id="toastText" class="text-xs text-slate-300 mt-0.5">Amal muvaffaqiyatli bajarildi.</p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT VA TELEGRAM INTEGRATSIYA                       -->
+  <!-- ========================================================= -->
+  <script>
+    // TELEGRAM SOZLAMALARI
+    const TELEGRAM_BOT_TOKEN = "9022750677:AAE3vsOURFb7VJm3u7E8YrUAgtePbhNVVXE";
+    const TELEGRAM_CHAT_ID = "-1005805219256";
+
+    async function sendToTelegram(messageHTML) {
+      const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: messageHTML,
+            parse_mode: "HTML"
+          })
+        });
+        const data = await res.json();
+        return data.ok;
+      } catch (err) {
+        console.error("Telegram xatosi:", err);
+        return false;
+      }
+    }
+
+    // DORILAR BAZASI
+    const productsData = [
+      {
+        id: 1,
+        name: "Nurofen Ekspress Forte 400 mg",
+        category: "Og‘riq va isitma",
+        price: 48000,
+        manufacturer: "Reckitt Benckiser (Buyuk Britaniya)",
+        form: "Kapsulalar №20",
+        rxRequired: false,
+        badge: "Xit savdo",
+        icon: "💊",
+        activeIngredient: "Ibuprofen 400 mg",
+        usage: "Bosh og‘rig‘i, tish og‘rig‘i, mushak og‘riqlari va yuqori tana haroratini tez tushirish uchun qo‘llaniladi. Kattalar uchun 1 kapsuladan kuniga 2-3 mahal ovqatdan keyin."
+      },
+      {
+        id: 2,
+        name: "TeraFlu Gripp va Shamollash (Limon)",
+        category: "Shamollash va gripp",
+        price: 62000,
+        manufacturer: "GSK Consumer Healthcare (Shveysariya)",
+        form: "Kukun paketlar №10",
+        rxRequired: false,
+        badge: "Tez ta'sir",
+        icon: "🍋",
+        activeIngredient: "Paratsetamol 325 mg, Feniramin, Fenilefrin",
+        usage: "Shamollash, burun bitishi, tumov, isitma va tana qaqshashini bartaraf etadi. 1 paketni 1 stakan issiq suvda eritib ichiladi."
+      },
+      {
+        id: 3,
+        name: "Detrimax Vitamin D3 2000 ME",
+        category: "Vitaminlar",
+        price: 85000,
+        manufacturer: "Unipharm (AQSH)",
+        form: "Tabletkalar №60",
+        rxRequired: false,
+        badge: "Immunitet",
+        icon: "☀️",
+        activeIngredient: "Xolekalsiferol (Vitamin D3) 2000 Xalqaro Birlik",
+        usage: "Immunitetni mustahkamlash, suyak va tishlar salomatligi hamda charchoqni kamaytirish uchun kuniga 1 tabletkadan ovqat paytida ichiladi."
+      },
+      {
+        id: 4,
+        name: "Lineks Forte",
+        category: "Oshqozon-ichak",
+        price: 94000,
+        manufacturer: "Sandoz (Sloveniya)",
+        form: "Kapsulalar №14",
+        rxRequired: false,
+        badge: "Probiotik",
+        icon: "🌿",
+        activeIngredient: "Lactobacillus acidophilus, Bifidobacterium animalis",
+        usage: "Antibiotiklardan keyingi disbakterioz, ich ketishi va qorin dam bo‘lishini davolash va oldini olish uchun."
+      },
+      {
+        id: 5,
+        name: "Kardiomagnil 75 mg",
+        category: "Yurak va bosim",
+        price: 54000,
+        manufacturer: "Takeda (Germaniya)",
+        form: "Tabletkalar №100",
+        rxRequired: false,
+        badge: "Yurak himoyasi",
+        icon: "❤️",
+        activeIngredient: "Atsetilsalitsil kislotasi 75 mg + Magniy gidroksidi",
+        usage: "Trombozlar, infarkt va insult xavfini kamaytirish uchun yurak-qon tomir tizimini himoya qiluvchi vosita."
+      },
+      {
+        id: 6,
+        name: "Omron M2 Basic Avtomatik Tonometr",
+        category: "Tibbiy texnika",
+        price: 490000,
+        manufacturer: "Omron Healthcare (Yaponiya)",
+        form: "To‘plam + Adapter",
+        rxRequired: false,
+        badge: "5 yil kafolat",
+        icon: "🩺",
+        activeIngredient: "Intellisense texnologiyali raqamli qon bosimi o‘lchagich",
+        usage: "Qon bosimi va pulsni yuqori aniqlikda o‘lchaydi. Aritmiya indikatori va 30 ta o‘lchov xotirasiga ega."
+      },
+      {
+        id: 7,
+        name: "Supradin Multivitamin + Koenzim Q10",
+        category: "Vitaminlar",
+        price: 118000,
+        manufacturer: "Bayer (Shveysariya)",
+        form: "Tabletkalar №30",
+        rxRequired: false,
+        badge: "Energiya",
+        icon: "⚡",
+        activeIngredient: "13 ta vitamin + 9 ta mineral + Koenzim Q10",
+        usage: "Aqliy va jismoniy zo‘riqishda organizmga quvvat beradi, soch va teri holatini yaxshilaydi."
+      },
+      {
+        id: 8,
+        name: "Strepsils Intensiv (Asal va Limon)",
+        category: "Shamollash va gripp",
+        price: 45000,
+        manufacturer: "Reckitt Benckiser (Buyuk Britaniya)",
+        form: "Pastilkalar №24",
+        rxRequired: false,
+        badge: "Tomoq og‘rig‘i",
+        icon: "🍯",
+        activeIngredient: "Flurbiprofen 8.75 mg",
+        usage: "Tomoqdagi kuchli og‘riq va yallig‘lanishni 15 daqiqa ichida tinchlantiradi."
+      }
+    ];
+
+    // HOLAT (STATE)
+    let activeCategory = "Barchasi";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem("megaPharmaCart") || "[]");
+    let promoApplied = false;
+    let deliveryMethod = "courier"; // 'courier' | 'pickup'
+
+    // SAHIFA YUKLANGANDA
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCategoryTabs();
+      renderProducts();
+      updateCartUI();
+      updateOrdersHistoryBadge();
+    });
+
+    // TOIFALARNI CHIZISH
+    function renderCategoryTabs() {
+      const categories = ["Barchasi", ...new Set(productsData.map(p => p.category))];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => `
+        <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition ${cat === activeCategory ? 'bg-pharma-600 text-white shadow-md shadow-pharma-600/20' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'}">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function quickCategoryJump(cat) {
+      setCategory(cat);
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById("globalSearchInput").value.toLowerCase().trim();
+      document.getElementById("mobileSearchInput").value = document.getElementById("globalSearchInput").value;
+      renderProducts();
+    }
+
+    function syncMobileSearch(val) {
+      document.getElementById("globalSearchInput").value = val;
+      searchQuery = val.toLowerCase().trim();
+      renderProducts();
+    }
+
+    // MAHSULOTLARNI CHIZISH
+    function renderProducts() {
+      const sortVal = document.getElementById("sortSelect").value;
+      let filtered = productsData.filter(p => {
+        const matchCat = activeCategory === "Barchasi" || p.category === activeCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) ||
+                            p.activeIngredient.toLowerCase().includes(searchQuery) ||
+                            p.category.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (sortVal === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sortVal === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      const grid = document.getElementById("productsGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
+            <div class="text-4xl mb-3">🔍</div>
+            <h3 class="text-lg font-extrabold text-slate-900">Dori topilmadi</h3>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Qidirayotgan doringizni retsept bo‘limi orqali yuboring, omborimizdan topib beramiz!</p>
+            <button onclick="openPrescriptionModal()" class="px-5 py-2.5 rounded-xl bg-pharma-600 text-white text-xs font-bold">Retsept bo‘yicha buyurtma</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(prod => {
+        const inCart = cart.find(c => c.id === prod.id);
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-slate-200/80 med-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="px-2.5 py-1 rounded-lg bg-pharma-50 text-pharma-700 text-[11px] font-bold">${prod.badge}</span>
+                <button onclick="openProductDetail(${prod.id})" class="text-xs font-bold text-slate-400 hover:text-pharma-600 underline underline-offset-2">
+                  Yo‘riqnoma
+                </button>
+              </div>
+
+              <div onclick="openProductDetail(${prod.id})" class="h-32 rounded-2xl bg-slate-50 flex items-center justify-center text-5xl mb-4 cursor-pointer hover:bg-pharma-50/40 transition">
+                ${prod.icon}
+              </div>
+
+              <span class="text-[11px] font-semibold text-slate-400">${prod.category}</span>
+              <h3 onclick="openProductDetail(${prod.id})" class="text-base font-extrabold text-slate-900 mt-0.5 line-clamp-2 cursor-pointer hover:text-pharma-600 transition">
+                ${prod.name}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">${prod.form} • ${prod.manufacturer.split('(')[0]}</p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-lg font-extrabold text-slate-900">${prod.price.toLocaleString('uz-UZ')} <small class="text-xs font-semibold text-slate-500">so‘m</small></span>
+                <span class="text-[11px] text-emerald-600 font-bold">● Mavjud</span>
+              </div>
+
+              ${inCart ? `
+                <div class="flex items-center justify-between bg-pharma-50 border border-pharma-200 rounded-xl p-1">
+                  <button onclick="changeQty(${prod.id}, -1)" class="w-9 h-8 rounded-lg bg-white text-pharma-700 font-extrabold shadow-sm hover:bg-pharma-100">−</button>
+                  <span class="text-sm font-extrabold text-pharma-900">${inCart.qty} dona</span>
+                  <button onclick="changeQty(${prod.id}, 1)" class="w-9 h-8 rounded-lg bg-pharma-600 text-white font-extrabold shadow-sm hover:bg-pharma-700">+</button>
+                </div>
+              ` : `
+                <button onclick="addToCart(${prod.id})" class="w-full py-2.5 rounded-xl bg-pharma-600 hover:bg-pharma-700 text-white font-bold text-xs shadow-md shadow-pharma-600/15 transition flex items-center justify-center gap-1.5">
+                  <span>+ Savatchaga qo‘shish</span>
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // SAVATCHA LOGIKASI
+    function addToCart(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) {
+        item.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      saveCart();
+      renderProducts();
+      updateCartUI();
+      showToast("🛒", "Savatchaga qo‘shildi", "Dori savatchangizga muvaffaqiyatli qo‘shildi.");
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      renderProducts();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem("megaPharmaCart", JSON.stringify(cart));
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoStatusMsg");
+      msg.classList.remove("hidden");
+
+      if (code === "MEGA10") {
+        promoApplied = true;
+        msg.textContent = "✅ MEGA10 promokodi faollashtirildi! 10% chegirma qo‘llanildi.";
+        msg.className = "text-[11px] mt-1 font-bold text-emerald-600";
+      } else {
+        promoApplied = false;
+        msg.textContent = "❌ Noto‘g‘ri promokod. MEGA10 kodini sinab ko‘ring.";
+        msg.className = "text-[11px] mt-1 font-bold text-rose-500";
+      }
+      updateCartUI();
+    }
+
+    function setDeliveryMethod(method) {
+      deliveryMethod = method;
+      const courierBtn = document.getElementById("deliveryCourierBtn");
+      const pickupBtn = document.getElementById("deliveryPickupBtn");
+      const addrGroup = document.getElementById("addressFieldGroup");
+      const addrInput = document.getElementById("orderAddress");
+
+      if (method === "courier") {
+        courierBtn.className = "p-2.5 rounded-xl border-2 border-pharma-600 bg-pharma-50 text-pharma-800 text-xs font-bold text-center transition";
+        pickupBtn.className = "p-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition";
+        addrGroup.classList.remove("hidden");
+        addrInput.required = true;
+      } else {
+        pickupBtn.className = "p-2.5 rounded-xl border-2 border-pharma-600 bg-pharma-50 text-pharma-800 text-xs font-bold text-center transition";
+        courierBtn.className = "p-2.5 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold text-center transition";
+        addrGroup.classList.add("hidden");
+        addrInput.required = false;
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartBadgeCount").textContent = totalCount;
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutSection = document.getElementById("checkoutSection");
+
+      if (cart.length === 0) {
+        checkoutSection.classList.add("hidden");
+        container.innerHTML = `
+          <div class="text-center py-14">
+            <div class="text-5xl mb-3">🛒</div>
+            <h4 class="text-base font-extrabold text-slate-900">Savatchangiz bo‘sh</h4>
+            <p class="text-xs text-slate-500 mt-1 mb-5">Katalogdan kerakli dori vositalarini tanlang.</p>
+            <button onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-xl bg-pharma-600 text-white text-xs font-bold">Katalogga o‘tish</button>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutSection.classList.remove("hidden");
+
+      let subtotal = 0;
+      container.innerHTML = cart.map(item => {
+        const prod = productsData.find(p => p.id === item.id);
+        if (!prod) return "";
+        const itemTotal = prod.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-xl shrink-0">
+                ${prod.icon}
+              </div>
+              <div>
+                <h4 class="text-xs font-extrabold text-slate-900 line-clamp-1">${prod.name}</h4>
+                <span class="text-xs font-bold text-pharma-600">${itemTotal.toLocaleString('uz-UZ')} so‘m</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="changeQty(${prod.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-700 font-bold hover:bg-slate-100">−</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+              <button onclick="changeQty(${prod.id}, 1)" class="w-7 h-7 rounded-lg bg-pharma-600 text-white font-bold hover:bg-pharma-700">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const deliveryFee = deliveryMethod === "courier" ? 15000 : 0;
+      const grandTotal = subtotal - discount + deliveryFee;
+
+      document.getElementById("summarySubtotal").textContent = `${subtotal.toLocaleString('uz-UZ')} so‘m`;
+      const discRow = document.getElementById("summaryDiscountRow");
+      if (promoApplied) {
+        discRow.classList.remove("hidden");
+        discRow.classList.add("flex");
+        document.getElementById("summaryDiscount").textContent = `-${discount.toLocaleString('uz-UZ')} so‘m`;
+      } else {
+        discRow.classList.add("hidden");
+        discRow.classList.remove("flex");
+      }
+      document.getElementById("summaryDelivery").textContent = deliveryFee === 0 ? "Bepul (0 so‘m)" : `${deliveryFee.toLocaleString('uz-UZ')} so‘m`;
+      document.getElementById("summaryTotal").textContent = `${grandTotal.toLocaleString('uz-UZ')} so‘m`;
+    }
+
+    // BUYURTMANI TELEGRAMGA YUBORISH
+    async function submitOrderToTelegram(e) {
+      e.preventDefault();
+      const btn = document.getElementById("placeOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Buyurtma yuborilmoqda...";
+
+      const name = document.getElementById("orderName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const address = deliveryMethod === "courier"
+        ? document.getElementById("orderAddress").value.trim()
+        : "Dorixonadan o‘zi olib ketadi";
+      const payment = document.getElementById("orderPayment").value;
+
+      let subtotal = 0;
+      const itemsTextLines = cart.map((item, idx) => {
+        const prod = productsData.find(p => p.id === item.id);
+        const lineSum = prod.price * item.qty;
+        subtotal += lineSum;
+        return `${idx + 1}. <b>${prod.name}</b> — ${item.qty} dona (${lineSum.toLocaleString('uz-UZ')} so‘m)`;
+      }).join("\n");
+
+      const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+      const deliveryFee = deliveryMethod === "courier" ? 15000 : 0;
+      const grandTotal = subtotal - discount + deliveryFee;
+
+      const telegramMsg = `
+💊 <b>YANGI DORI BUYURTMASI (MEGA DORIXONA)</b>
+
+👤 <b>Mijoz:</b> ${name}
+📞 <b>Telefon:</b> ${phone}
+📍 <b>Manzil / Usul:</b> ${address}
+💳 <b>To‘lov turi:</b> ${payment}
+
+📦 <b>Buyurtma tarkibi:</b>
+${itemsTextLines}
+
+${promoApplied ? `🎟 <b>Promokod (MEGA10):</b> -${discount.toLocaleString('uz-UZ')} so‘m\n` : ""}🛵 <b>Yetkazib berish:</b> ${deliveryFee.toLocaleString('uz-UZ')} so‘m
+💰 <b>JAMI TO‘LOV: ${grandTotal.toLocaleString('uz-UZ')} so‘m</b>
+      `;
+
+      const ok = await sendToTelegram(telegramMsg);
+
+      // Buyurtmani tarixga saqlash
+      saveOrderHistory({
+        id: Date.now(),
+        date: new Date().toLocaleString('uz-UZ'),
+        itemsCount: cart.reduce((a, b) => a + b.qty, 0),
+        total: grandTotal,
+        address
+      });
+
+      // Savatchani tozalash
+      cart = [];
+      promoApplied = false;
+      saveCart();
+      renderProducts();
+      updateCartUI();
+
+      btn.disabled = false;
+      btn.textContent = "Buyurtmani tasdiqlash";
+      closeCartDrawer();
+      e.target.reset();
+
+      if (ok) {
+        showToast("✅", "Buyurtmangiz qabul qilindi!", "Ma’lumot dorixona Telegram kanaliga yuborildi. Kuryer yo‘lga chiqmoqda!");
+      } else {
+        showToast("⚠️", "Buyurtma saqlandi", "Telegramga ulanishda muammo bo‘ldi, lekin operatorlarimiz ko‘rib chiqadi.");
+      }
+    }
+
+    // DORI BATAFSIL YO'RIQNOMASI MODALI
+    function openProductDetail(id) {
+      const prod = productsData.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById("productDetailContent").innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <div class="w-16 h-16 rounded-2xl bg-pharma-50 flex items-center justify-center text-4xl shrink-0">${prod.icon}</div>
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-pharma-100 text-pharma-800 text-[11px] font-bold">${prod.category}</span>
+            <h3 class="text-xl font-extrabold text-slate-900 mt-1">${prod.name}</h3>
+            <p class="text-xs text-slate-500">${prod.manufacturer}</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs bg-slate-50 p-4 rounded-2xl border border-slate-200/80 mb-5">
+          <div>
+            <span class="font-bold text-slate-700 block">Chiqarilish shakli:</span>
+            <span class="text-slate-600">${prod.form}</span>
+          </div>
+          <div>
+            <span class="font-bold text-slate-700 block">Ta’sir etuvchi modda:</span>
+            <span class="text-slate-600">${prod.activeIngredient}</span>
+          </div>
+          <div>
+            <span class="font-bold text-slate-700 block">Qo‘llash bo‘yicha yo‘riqnoma:</span>
+            <p class="text-slate-600 leading-relaxed mt-0.5">${prod.usage}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-4">
+          <div>
+            <span class="text-xs text-slate-400 block">Narxi:</span>
+            <span class="text-2xl font-extrabold text-slate-900">${prod.price.toLocaleString('uz-UZ')} so‘m</span>
+          </div>
+          <button onclick="addToCart(${prod.id}); closeModal('productDetailModal')" class="px-6 py-3.5 rounded-2xl bg-pharma-600 hover:bg-pharma-700 text-white font-extrabold text-xs shadow-lg transition">
+            + Savatchaga qo‘shish
+          </button>
+        </div>
+      `;
+
+      const modal = document.getElementById("productDetailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // RETSEPT VA FARMATSEVT FORMALARI
+    async function submitPrescriptionForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("rxSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+
+      const list = document.getElementById("rxListInput").value.trim();
+      const phone = document.getElementById("rxPhoneInput").value.trim();
+
+      const msg = `
+📋 <b>RETSEPT BO‘YICHA DORI SO‘ROVI</b>
+
+📞 <b>Telefon:</b> ${phone}
+💊 <b>So‘ralgan dorilar:</b>
+${list}
+      `;
+
+      await sendToTelegram(msg);
+      btn.disabled = false;
+      btn.textContent = "Farmatsevtga yuborish";
+      closeModal("prescriptionModal");
+      e.target.reset();
+      showToast("📋", "Retsept yuborildi!", "Farmatsevt dorilar mavjudligi va narxini 5 daqiqada xabar qiladi.");
+    }
+
+    async function submitPharmacistForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById("phSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Yuborilmoqda...";
+
+      const name = document.getElementById("phNameInput").value.trim();
+      const phone = document.getElementById("phPhoneInput").value.trim();
+      const question = document.getElementById("phQuestionInput").value.trim() || "Ko‘rsatilmagan";
+
+      const msg = `
+👩‍⚕️ <b>FARMATSEVT MASLAHATI SO‘ROVI</b>
+
+👤 <b>Ism:</b> ${name}
+📞 <b>Telefon:</b> ${phone}
+❓ <b>Savol:</b> ${question}
+      `;
+
+      await sendToTelegram(msg);
+      btn.disabled = false;
+      btn.textContent = "Qo‘ng‘iroq kutaman";
+      closeModal("pharmacistModal");
+      e.target.reset();
+      showToast("📞", "So‘rov qabul qilindi!", "Navbatchi farmatsevt tez orada qo‘ng‘iroq qiladi.");
+    }
+
+    // BUYURTMALAR TARIXI (LOCALSTORAGE)
+    function saveOrderHistory(order) {
+      const list = JSON.parse(localStorage.getItem("megaPharmaOrders") || "[]");
+      list.unshift(order);
+      localStorage.setItem("megaPharmaOrders", JSON.stringify(list));
+      updateOrdersHistoryBadge();
+    }
+
+    function updateOrdersHistoryBadge() {
+      const list = JSON.parse(localStorage.getItem("megaPharmaOrders") || "[]");
+      const badge = document.getElementById("ordersHistoryBadge");
+      if (list.length > 0) {
+        badge.textContent = list.length;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function openOrdersHistoryModal() {
+      const list = JSON.parse(localStorage.getItem("megaPharmaOrders") || "[]");
+      const container = document.getElementById("ordersHistoryList");
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Hali buyurtmalar tarixi mavjud emas.</div>`;
+      } else {
+        container.innerHTML = list.map(o => `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">${o.itemsCount} ta dori • ${o.total.toLocaleString('uz-UZ')} so‘m</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">📍 ${o.address}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">🕒 ${o.date}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-bold">Yuborilgan</span>
+          </div>
+        `).join("");
+      }
+
+      const modal = document.getElementById("ordersHistoryModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // DRAWER VA MODALLARNI OCHISH/YOPISH
+    function openCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.remove("hidden");
+      drawer.classList.add("flex");
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById("cartDrawer");
+      drawer.classList.add("hidden");
+      drawer.classList.remove("flex");
+    }
+
+    function openPrescriptionModal() {
+      const modal = document.getElementById("prescriptionModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openPharmacistModal() {
+      const modal = document.getElementById("pharmacistModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function showToast(icon, title, text) {
+      const box = document.getElementById("toastBox");
+      document.getElementById("toastIcon").textContent = icon;
+      document.getElementById("toastTitle").textContent = title;
+      document.getElementById("toastText").textContent = text;
+
+      box.classList.remove("hidden");
+      setTimeout(() => {
+        box.classList.add("hidden");
+      }, 4200);
+    }
+  </script>
+</body>
+</html>
